@@ -3,6 +3,7 @@ import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { searchPlugin } from '@payloadcms/plugin-search'
+import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import { Plugin } from 'payload'
 import { revalidateRedirects } from '@/hooks/revalidateRedirects'
 import { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
@@ -89,4 +90,26 @@ export const plugins: Plugin[] = [
       },
     },
   }),
+  mcpPlugin({
+    collections: {
+      posts: {
+        description: 'Manage your posts here.',
+        enabled:{
+          create: true,
+          delete: true,
+          find: true,
+          update: true,
+        }
+      },
+      pages: {
+        description: 'Manage your pages here.',
+        enabled:{
+          create: true,
+          delete: true,
+          find: true,
+          update: true,
+        }
+      },
+    },
+  })
 ]

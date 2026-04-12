@@ -1,0 +1,143 @@
+@layer tokens {
+  /*
+   * color-scheme drives light-dark() resolution.
+   * Default = light. [data-theme='dark'] switches to dark.
+   * [data-theme='light'] is explicit but redundant — kept for clarity.
+   */
+  :root                { color-scheme: light; }
+  [data-theme='light'] { color-scheme: light; }
+  [data-theme='dark']  { color-scheme: dark;  }
+
+  :root {
+    /* ── BPL Brand tokens ───────────────────────────────────────
+       Raw values — use these when you need the literal color,
+       not the semantic alias.                                    */
+    --bpl-cream:       #F5F0E8;
+    --bpl-mint:        #00C98A;
+    --bpl-mint-light:  #00E5A0;
+    --bpl-dark:        #1A1A1A;
+    --bpl-dark-green:  #0A2E1F;
+
+    /* ── Semantic tokens via light-dark() ───────────────────────
+       light-dark(light-value, dark-value)
+       Resolved by color-scheme set above.                        */
+    --background:                light-dark(#F5F0E8,  #0A2E1F);
+    --foreground:                light-dark(#1A1A1A,  #F5F0E8);
+    --card:                      light-dark(#EDE8DF,  #0F3D29);
+    --card-foreground:           light-dark(#1A1A1A,  #F5F0E8);
+    --popover:                   light-dark(#F5F0E8,  #0A2E1F);
+    --popover-foreground:        light-dark(#1A1A1A,  #F5F0E8);
+    --primary:                   light-dark(#00C98A,  #00E5A0);
+    --primary-foreground:        light-dark(#0A2E1F,  #0A2E1F);
+    --secondary:                 light-dark(#E8E3DA,  #174D34);
+    --secondary-foreground:      light-dark(#1A1A1A,  #F5F0E8);
+    --muted:                     light-dark(#E8E3DA,  #174D34);
+    --muted-foreground:          light-dark(#5A5A4A,  #A8C4B8);
+    --accent:                    light-dark(#00E5A0,  #00C98A);
+    --accent-foreground:         light-dark(#0A2E1F,  #0A2E1F);
+    --destructive:               light-dark(oklch(57.7% 0.245 27.325deg), oklch(39.6% 0.141 25.723deg));
+    --destructive-foreground:    light-dark(oklch(57.7% 0.245 27.325deg), oklch(63.7% 0.237 25.331deg));
+    --border:                    light-dark(#D5CFC5,  #1E5C3A);
+    --input:                     light-dark(#D5CFC5,  #1E5C3A);
+    --ring:                      light-dark(#00C98A,  #00E5A0);
+    --chart-1:                   light-dark(oklch(64.6% 0.222 41.116deg),  oklch(48.8% 0.243 264.376deg));
+    --chart-2:                   light-dark(oklch(60%   0.118 184.704deg), oklch(69.6% 0.17  162.48deg));
+    --chart-3:                   light-dark(oklch(39.8% 0.07  227.392deg), oklch(76.9% 0.188 70.08deg));
+    --chart-4:                   light-dark(oklch(82.8% 0.189 84.429deg),  oklch(62.7% 0.265 303.9deg));
+    --chart-5:                   light-dark(oklch(76.9% 0.188 70.08deg),   oklch(64.5% 0.246 16.439deg));
+    --radius:                    0.25rem;
+
+    /* ── Fluid type scale (Utopia-style) ────────────────────────
+       Modular scale: Major Third (1.25 ratio)
+       Min: 16px base @ 320px viewport
+       Max: 20px base @ 1280px viewport
+       Formula: clamp(min, min + (max - min) * (100vw - 320px) / 960, max)
+       Expressed as: clamp(Xrem, Yrem + Zvw, Wrem)
+
+       Step -1  → sm
+       Step  0  → base
+       Step  1  → lg
+       Step  2  → xl
+       Step  3  → 2xl
+       Step  4  → 3xl
+       Step  5  → 4xl
+       Step  6  → display                                         */
+    --text-sm:      clamp(0.8rem,   0.8rem   + 0.1667vw, 0.9375rem);
+    --text-base:    clamp(1rem,     1rem     + 0.2083vw, 1.25rem);
+    --text-lg:      clamp(1.25rem,  1.25rem  + 0.2604vw, 1.5625rem);
+    --text-xl:      clamp(1.5625rem,1.5625rem + 0.3255vw, 1.9531rem);
+    --text-2xl:     clamp(1.9531rem,1.9531rem + 0.4069vw, 2.4414rem);
+    --text-3xl:     clamp(2.4414rem,2.4414rem + 0.5086vw, 3.0518rem);
+    --text-4xl:     clamp(3.0518rem,3.0518rem + 0.6357vw, 3.8147rem);
+    --text-display: clamp(3.8147rem,3.8147rem + 0.7946vw, 4.7684rem);
+    --sidebar:                   light-dark(#EDE8DF,  #0F3D29);
+    --sidebar-foreground:        light-dark(#1A1A1A,  #F5F0E8);
+    --sidebar-primary:           light-dark(#00C98A,  #00E5A0);
+    --sidebar-primary-foreground:light-dark(#0A2E1F,  #0A2E1F);
+    --sidebar-accent:            light-dark(#E8E3DA,  #174D34);
+    --sidebar-accent-foreground: light-dark(#1A1A1A,  #F5F0E8);
+    --sidebar-border:            light-dark(#D5CFC5,  #1E5C3A);
+    --sidebar-ring:              light-dark(#00C98A,  #00E5A0);
+    --success:                   light-dark(oklch(78% 0.08 200deg), oklch(28% 0.1 200deg));
+    --warning:                   light-dark(oklch(89% 0.1 75deg),   oklch(35% 0.08 70deg));
+    --error:                     light-dark(oklch(75% 0.15 25deg),  oklch(45% 0.1 25deg));
+  }
+
+  /* ── @theme inline — exposes tokens to Tailwind utilities ───── */
+  @theme inline {
+    --color-background:               var(--background);
+    --color-foreground:               var(--foreground);
+    --color-card:                     var(--card);
+    --color-card-foreground:          var(--card-foreground);
+    --color-popover:                  var(--popover);
+    --color-popover-foreground:       var(--popover-foreground);
+    --color-primary:                  var(--primary);
+    --color-primary-foreground:       var(--primary-foreground);
+    --color-secondary:                var(--secondary);
+    --color-secondary-foreground:     var(--secondary-foreground);
+    --color-muted:                    var(--muted);
+    --color-muted-foreground:         var(--muted-foreground);
+    --color-accent:                   var(--accent);
+    --color-accent-foreground:        var(--accent-foreground);
+    --color-destructive:              var(--destructive);
+    --color-destructive-foreground:   var(--destructive-foreground);
+    --color-border:                   var(--border);
+    --color-input:                    var(--input);
+    --color-ring:                     var(--ring);
+    --color-chart-1:                  var(--chart-1);
+    --color-chart-2:                  var(--chart-2);
+    --color-chart-3:                  var(--chart-3);
+    --color-chart-4:                  var(--chart-4);
+    --color-chart-5:                  var(--chart-5);
+    --radius-sm:                      calc(var(--radius) - 4px);
+    --radius-md:                      calc(var(--radius) - 2px);
+    --radius-lg:                      var(--radius);
+    --radius-xl:                      calc(var(--radius) + 4px);
+    --color-sidebar:                  var(--sidebar);
+    --color-sidebar-foreground:       var(--sidebar-foreground);
+    --color-sidebar-primary:          var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent:           var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border:           var(--sidebar-border);
+    --color-sidebar-ring:             var(--sidebar-ring);
+    --color-success:                  var(--success);
+    --color-warning:                  var(--warning);
+    --color-error:                    var(--error);
+    --color-bpl-cream:                var(--bpl-cream);
+    --color-bpl-mint:                 var(--bpl-mint);
+    --color-bpl-mint-light:           var(--bpl-mint-light);
+    --color-bpl-dark:                 var(--bpl-dark);
+    --color-bpl-dark-green:           var(--bpl-dark-green);
+
+    /* Fluid type scale — use as text-sm, text-base, text-display etc. */
+    --text-sm:      var(--text-sm);
+    --text-base:    var(--text-base);
+    --text-lg:      var(--text-lg);
+    --text-xl:      var(--text-xl);
+    --text-2xl:     var(--text-2xl);
+    --text-3xl:     var(--text-3xl);
+    --text-4xl:     var(--text-4xl);
+    --text-display: var(--text-display);
+  }
+}

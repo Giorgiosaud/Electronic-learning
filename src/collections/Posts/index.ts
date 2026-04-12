@@ -70,6 +70,34 @@ export const Posts: CollectionConfig<'posts'> = {
       name: 'title',
       type: 'text',
       required: true,
+      localized: true,
+    },
+    {
+      name: 'resume',
+      type: 'text',
+      localized: true,
+      admin: {
+        description: 'One-liner for tight card layouts and tooltips.',
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'description',
+      type: 'textarea',
+      localized: true,
+      admin: {
+        description: 'Short summary shown in listings. Independent from SEO meta description.',
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'starred',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        description: 'Feature this post.',
+        position: 'sidebar',
+      },
     },
     {
       type: 'tabs',
@@ -84,6 +112,7 @@ export const Posts: CollectionConfig<'posts'> = {
             {
               name: 'content',
               type: 'richText',
+              localized: true,
               editor: lexicalEditor({
                 features: ({ rootFeatures }) => {
                   return [
@@ -128,6 +157,31 @@ export const Posts: CollectionConfig<'posts'> = {
               },
               hasMany: true,
               relationTo: 'categories',
+            },
+            {
+              name: 'tags',
+              type: 'array',
+              admin: {
+                position: 'sidebar',
+              },
+              fields: [
+                {
+                  name: 'tag',
+                  type: 'text',
+                  required: true,
+                },
+              ],
+            },
+            {
+              name: 'lastUpdate',
+              type: 'date',
+              admin: {
+                date: {
+                  pickerAppearance: 'dayAndTime',
+                },
+                description: 'Last significant update. Shown as "updated on" in the UI.',
+                position: 'sidebar',
+              },
             },
           ],
           label: 'Meta',
