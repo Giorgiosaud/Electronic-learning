@@ -12,7 +12,12 @@ export const contact: (args: ContactArgs) => RequiredDataFromCollectionSlug<'pag
     slug: 'contact',
     _status: 'published',
     hero: {
-      type: 'none',
+      type: 'consultingHero',
+      heroVariant: 'compact',
+      eyebrow: 'Get in Touch',
+      headline: "Let's Work Together",
+      subheadline:
+        'Tell us about your business and goals. We respond to every inquiry within one business day.',
     },
     layout: [
       {
@@ -32,7 +37,7 @@ export const contact: (args: ContactArgs) => RequiredDataFromCollectionSlug<'pag
                     format: 0,
                     mode: 'normal',
                     style: '',
-                    text: 'Example contact form:',
+                    text: 'Send us a message',
                     version: 1,
                   },
                 ],

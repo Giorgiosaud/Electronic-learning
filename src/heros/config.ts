@@ -35,6 +35,10 @@ export const hero: Field = {
           label: 'Low Impact',
           value: 'lowImpact',
         },
+        {
+          label: 'Consulting Hero',
+          value: 'consultingHero',
+        },
       ],
       required: true,
     },
@@ -65,8 +69,21 @@ export const hero: Field = {
         condition: (_, { type } = {}) => ['highImpact', 'mediumImpact'].includes(type),
       },
       relationTo: 'media',
-      required: true,
+      required: false,
     },
+    {
+      name: 'heroVariant',
+      type: 'select',
+      defaultValue: 'full',
+      options: [
+        { label: 'Full (homepage)', value: 'full' },
+        { label: 'Compact (inner pages)', value: 'compact' },
+      ],
+      admin: { condition: (_, { type } = {}) => type === 'consultingHero' },
+    },
+    { name: 'eyebrow', type: 'text', admin: { condition: (_, { type } = {}) => type === 'consultingHero' } },
+    { name: 'headline', type: 'text', admin: { condition: (_, { type } = {}) => type === 'consultingHero' } },
+    { name: 'subheadline', type: 'text', admin: { condition: (_, { type } = {}) => type === 'consultingHero' } },
   ],
   label: false,
 }

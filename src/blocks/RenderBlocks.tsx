@@ -5,15 +5,25 @@ import type { Page } from '@/payload-types'
 import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
+import { CtaSectionBlock } from '@/blocks/CtaSection/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
+import { ProcessStepsBlock } from '@/blocks/ProcessSteps/Component'
+import { ServicePillarsBlock } from '@/blocks/ServicePillars/Component'
+import { StatsBannerBlock } from '@/blocks/StatsBanner/Component'
+import { TeamGridBlock } from '@/blocks/TeamGrid/Component'
 
 const blockComponents = {
   archive: ArchiveBlock,
   content: ContentBlock,
   cta: CallToActionBlock,
+  ctaSection: CtaSectionBlock,
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
+  processSteps: ProcessStepsBlock,
+  servicePillars: ServicePillarsBlock,
+  statsBanner: StatsBannerBlock,
+  teamGrid: TeamGridBlock,
 }
 
 export const RenderBlocks: React.FC<{
