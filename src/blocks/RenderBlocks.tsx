@@ -26,6 +26,8 @@ const blockComponents = {
   teamGrid: TeamGridBlock,
 }
 
+const fullWidthBlocks = new Set(['ctaSection', 'processSteps', 'servicePillars', 'statsBanner', 'teamGrid'])
+
 export const RenderBlocks: React.FC<{
   blocks: Page['layout'][0][]
 }> = (props) => {
@@ -44,7 +46,10 @@ export const RenderBlocks: React.FC<{
 
             if (Block) {
               return (
-                <div className="my-16" key={index}>
+                <div
+                  className={fullWidthBlocks.has(blockType) ? 'scroll-reveal' : 'my-16 scroll-reveal'}
+                  key={index}
+                >
                   {/* @ts-expect-error there may be some mismatch between the expected types here */}
                   <Block {...block} disableInnerContainer />
                 </div>

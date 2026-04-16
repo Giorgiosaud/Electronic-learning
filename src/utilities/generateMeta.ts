@@ -27,11 +27,17 @@ export const generateMeta = async (args: {
   const ogImage = getImageURL(doc?.meta?.image)
 
   const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Payload Website Template'
-    : 'Payload Website Template'
+    ? doc?.meta?.title + ' | BePartnerLabs'
+    : 'BePartnerLabs'
+
+  const slug = Array.isArray(doc?.slug) ? doc?.slug.join('/') : (doc?.slug ?? '/')
+  const canonical = new URL(slug === '/' ? '' : slug, getServerSideURL()).toString()
 
   return {
     description: doc?.meta?.description,
+    alternates: {
+      canonical,
+    },
     openGraph: mergeOpenGraph({
       description: doc?.meta?.description || '',
       images: ogImage
@@ -42,7 +48,7 @@ export const generateMeta = async (args: {
           ]
         : undefined,
       title,
-      url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
+      url: slug,
     }),
     title,
   }

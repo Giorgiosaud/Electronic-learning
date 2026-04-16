@@ -40,6 +40,9 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   reactStrictMode: true,
+  experimental: {
+    viewTransition: true,
+  },
   redirects,
   turbopack: {
     root: path.resolve(dirname),

@@ -1,0 +1,152 @@
+/* ─────────────────────────────────────────────────────────────
+   Scroll-driven reveal — pure CSS, no JS
+   Uses animation-timeline: view() (Chrome 115+, Firefox 110+, Safari 18+)
+   Falls back gracefully: elements are visible without animation in older browsers
+   ───────────────────────────────────────────────────────────── */
+
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes revealLeft {
+  from { opacity: 0; transform: translateX(-32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes revealRight {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes revealScale {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Base scroll-reveal utility */
+.scroll-reveal {
+  animation: revealUp linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 35%;
+}
+
+.scroll-reveal-left {
+  animation: revealLeft linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 35%;
+}
+
+.scroll-reveal-right {
+  animation: revealRight linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 35%;
+}
+
+.scroll-reveal-scale {
+  animation: revealScale linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 35%;
+}
+
+/* Stagger children — applies to direct children */
+.scroll-stagger > * {
+  animation: revealUp linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 40%;
+}
+
+.scroll-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.scroll-stagger > *:nth-child(2) { animation-delay: 80ms; }
+.scroll-stagger > *:nth-child(3) { animation-delay: 160ms; }
+.scroll-stagger > *:nth-child(4) { animation-delay: 240ms; }
+.scroll-stagger > *:nth-child(5) { animation-delay: 320ms; }
+.scroll-stagger > *:nth-child(6) { animation-delay: 400ms; }
+
+/* ─────────────────────────────────────────────────────────────
+   View Transitions — page-to-page navigation
+   CSS only: browser calls startViewTransition automatically
+   when experimental.viewTransition: true in next.config
+   ───────────────────────────────────────────────────────────── */
+
+/* Whole-page fade + slight upward slide */
+::view-transition-old(root) {
+  animation: 220ms ease-in both vtPageOut;
+}
+::view-transition-new(root) {
+  animation: 280ms ease-out both vtPageIn;
+}
+
+@keyframes vtPageOut {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes vtPageIn {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Hero image — separate named transition so it morphs between pages */
+.hero-media {
+  view-transition-name: hero-media;
+}
+
+::view-transition-old(hero-media),
+::view-transition-new(hero-media) {
+  animation-duration: 400ms;
+  animation-timing-function: ease-in-out;
+}
+
+/* Nav — stays put, no transition */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Stats number counter — CSS-only using @property + counter()
+   Set --stat-target on the element via inline style
+   ───────────────────────────────────────────────────────────── */
+
+@property --stat-n {
+  syntax: '<integer>';
+  initial-value: 0;
+  inherits: false;
+}
+
+.stat-number {
+  --stat-target: 100;
+  animation: statCount 2s ease-out both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 40%;
+  counter-reset: stat var(--stat-n);
+}
+
+.stat-number::before {
+  content: counter(stat);
+}
+
+@keyframes statCount {
+  from { --stat-n: 0; }
+  to   { --stat-n: var(--stat-target); }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal-left,
+  .scroll-reveal-right,
+  .scroll-reveal-scale,
+  .scroll-stagger > * {
+    animation: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

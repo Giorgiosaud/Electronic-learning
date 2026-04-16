@@ -28,7 +28,12 @@
   strong, b { @apply font-bold; }
 
   a {
-    @apply text-primary underline underline-offset-4 hover:text-accent transition-colors;
+    @apply text-primary hover:text-accent transition-colors;
+  }
+
+  /* Underline only inside rich text / prose */
+  .prose a, [class~="rich-text"] a {
+    @apply underline underline-offset-4;
   }
 
   ul, ol {

@@ -1,41 +1,48 @@
 'use client'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useDebounce } from '@/utilities/useDebounce'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 
-export const Search: React.FC = () => {
-  const [value, setValue] = useState('')
+export const Search: React.FC<{ className?: string }> = ({ className }) => {
+  const searchParams = useSearchParams()
+  const [value, setValue] = useState(searchParams.get('q') ?? '')
   const router = useRouter()
+  const debouncedValue = useDebounce(value, 350)
+  const isFirstRender = useRef(true)
 
-  const debouncedValue = useDebounce(value)
+  // Sync initial query from URL
+  useEffect(() => {
+    const q = searchParams.get('q') ?? ''
+    setValue(q)
+  }, [searchParams])
 
   useEffect(() => {
-    router.push(`/search${debouncedValue ? `?q=${debouncedValue}` : ''}`)
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
+    router.push(`/search${debouncedValue ? `?q=${encodeURIComponent(debouncedValue)}` : ''}`, {
+      scroll: false,
+    })
   }, [debouncedValue, router])
 
   return (
-    <div>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-        }}
-      >
-        <Label htmlFor="search" className="sr-only">
-          Search
-        </Label>
-        <Input
-          id="search"
-          onChange={(event) => {
-            setValue(event.target.value)
-          }}
-          placeholder="Search"
-        />
-        <button type="submit" className="sr-only">
-          submit
-        </button>
-      </form>
-    </div>
+    <form onSubmit={(e) => e.preventDefault()}>
+      <label htmlFor="search" className="sr-only">Search</label>
+      <input
+        id="search"
+        type="search"
+        value={value}
+        autoComplete="off"
+        autoFocus
+        onChange={(e) => setValue(e.target.value)}
+        placeholder="Search posts, pages…"
+        className={
+          className ??
+          'w-full border border-input rounded-lg px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-bpl-mint/50 transition-all'
+        }
+      />
+      <button type="submit" className="sr-only">Search</button>
+    </form>
   )
 }
